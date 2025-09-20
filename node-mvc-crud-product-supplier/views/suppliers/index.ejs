@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<h1>Danh sách Nhà cung cấp</h1>
+<a href="/suppliers/new" class="btn btn-success mb-3">Thêm nhà cung cấp mới</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>ID</th>
+      <th>Tên</th>
+      <th>Địa chỉ</th>
+      <th>Số điện thoại</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% suppliers.forEach((s, index) => { %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= s._id %></td>
+        <td><%= s.name %></td>
+        <td><%= s.address %></td>
+        <td><%= s.phone %></td>
+        <td>
+          <a href="/suppliers/edit/<%= s._id %>" class="btn btn-primary btn-sm">Sửa</a>
+          <form action="/suppliers/delete/<%= s._id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>
